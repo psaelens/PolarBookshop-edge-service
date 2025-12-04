@@ -1,23 +1,26 @@
 plugins {
-	id 'org.springframework.boot' version '2.7.18'
-	id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+	id 'org.springframework.boot' version '3.5.8'
+	id 'io.spring.dependency-management' version '1.1.7'
 	id 'java'
 }
 
 group = 'com.polarbookshop'
 version = '0.0.1-SNAPSHOT'
-sourceCompatibility = '17'
-
 description = 'Provides API gateway and cross-cutting concerns.'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
 
 repositories {
 	mavenCentral()
 }
 
 ext {
-	set('otelVersion', "1.33.6")
-	set('springCloudVersion', "2021.0.9")
-	set('testcontainersVersion', "1.20.4")
+    set('otelVersion', "2.22.0")
+    set('springCloudVersion', "2025.0.0")
 }
 
 dependencies {
@@ -44,7 +47,6 @@ dependencies {
 
 dependencyManagement {
 	imports {
-		mavenBom "org.testcontainers:testcontainers-bom:${testcontainersVersion}"
 		mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
 	}
 }
