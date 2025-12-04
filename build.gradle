@@ -30,14 +30,13 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
 	implementation 'org.springframework.cloud:spring-cloud-starter-circuitbreaker-reactor-resilience4j'
 	implementation 'org.springframework.cloud:spring-cloud-starter-config'
-	implementation 'org.springframework.cloud:spring-cloud-starter-gateway'
+	implementation 'org.springframework.cloud:spring-cloud-starter-gateway-server-webflux'
 	implementation 'org.springframework.session:spring-session-data-redis'
 
     implementation 'io.arconia:arconia-spring-boot-starter'
+    implementation "io.arconia:arconia-opentelemetry-spring-boot-starter"
 
-    runtimeOnly 'io.github.resilience4j:resilience4j-micrometer'
-	runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
-	runtimeOnly "io.opentelemetry.javaagent:opentelemetry-javaagent:${otelVersion}"
+//    runtimeOnly 'io.github.resilience4j:resilience4j-micrometer'
 
 	// Only on Apple Silicon. Why it's necessary: https://github.com/netty/netty/issues/11020
 	// runtimeOnly 'io.netty:netty-resolver-dns-native-macos:4.1.101.Final:osx-aarch_64'
@@ -49,6 +48,7 @@ dependencies {
 
     // Dev Services
     testAndDevelopmentOnly "io.arconia:arconia-dev-services-redis"
+    testAndDevelopmentOnly "io.arconia:arconia-dev-services-lgtm"
     developmentOnly "org.springframework.boot:spring-boot-devtools"
 }
 
