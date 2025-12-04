@@ -1,5 +1,6 @@
 package com.polarbookshop.edgeservice.config;
 
+import org.springframework.context.annotation.Configuration;
 import reactor.core.publisher.Mono;
 
 import org.springframework.context.annotation.Bean;
@@ -19,6 +20,7 @@ import org.springframework.security.web.server.csrf.CookieServerCsrfTokenReposit
 import org.springframework.security.web.server.csrf.CsrfToken;
 import org.springframework.web.server.WebFilter;
 
+@Configuration
 @EnableWebFluxSecurity
 public class SecurityConfig {
 
